@@ -76,7 +76,7 @@ export default function Upload() {
             onDrop={handleDrop}
             onClick={() => inputRef.current?.click()}
             className={cn(
-              "border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer transition-all",
+              "border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all",
               "hover:border-[hsl(var(--accent))] hover:bg-accent/5",
               dragOver ? "border-[hsl(var(--accent))] bg-accent/10 scale-[1.02]" : "border-glass-border",
             )}
@@ -151,7 +151,7 @@ export default function Upload() {
             </div>
 
             {result.doc_type === "waybill" && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {["tracking_number","sender_name","sender_address","receiver_name","receiver_address","weight","dimensions","service_type","date","reference"]
                   .filter(k => result.extracted[k])
                   .map(k => (
