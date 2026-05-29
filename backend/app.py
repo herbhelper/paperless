@@ -14,7 +14,7 @@ from pipeline import PaperlessPipeline
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("paperless")
 
-UPLOAD_DIR = Path("uploads")
+UPLOAD_DIR = Path(__file__).parent / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 pipeline = PaperlessPipeline()
@@ -251,6 +251,36 @@ async def get_file(filename: str):
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "service": "paperless", "version": "1.0.0"}
+
+
+STATIC_DIR = Path(__file__).parent / "static"
+if STATIC_DIR.exists() and (STATIC_DIR / "index.html").exists():
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount(
+        "/assets", StaticFiles(directory=str(STATIC_DIR / "assets")), name="assets"
+    )
+
+    @app.get("/", include_in_schema=False)
+    async def serve_index():
+        return FileResponse(str(STATIC_DIR / "index.html"), media_type="text/html")
+
+    @app.get("/favicon.svg", include_in_schema=False)
+    async def serve_favicon():
+        return FileResponse(str(STATIC_DIR / "favicon.svg"))
+
+    @app.get("/icons.svg", include_in_schema=False)
+    async def serve_icons():
+        return FileResponse(str(STATIC_DIR / "icons.svg"))
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def serve_spa(path: str):
+        if path.startswith("api/") or path.startswith("uploads/"):
+            raise HTTPException(404)
+        filepath = STATIC_DIR / path
+        if filepath.exists() and filepath.is_file():
+            return FileResponse(str(filepath))
+        return FileResponse(str(STATIC_DIR / "index.html"), media_type="text/html")
 
 
 if __name__ == "__main__":
