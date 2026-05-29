@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import duckdb
 
@@ -255,8 +256,6 @@ async def health():
 
 STATIC_DIR = Path(__file__).parent / "static"
 if STATIC_DIR.exists() and (STATIC_DIR / "index.html").exists():
-    from fastapi.staticfiles import StaticFiles
-
     app.mount(
         "/assets", StaticFiles(directory=str(STATIC_DIR / "assets")), name="assets"
     )

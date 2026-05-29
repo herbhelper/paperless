@@ -5,8 +5,8 @@ __pycache__/
 *.pyc
 .venv/
 *.duckdb
-backend/uploads/*
-!backend/uploads/.gitkeep
-backend/data/
+uploads/*
+!uploads/.gitkeep
 .DS_Store
 *.log
+backend/
