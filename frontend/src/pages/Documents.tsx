@@ -33,8 +33,9 @@ export default function Documents() {
     <div className="min-h-screen p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Link to="/"><Button variant="ghost" size="icon"><ArrowLeft className="w-4 h-4" /></Button></Link>
+        <img src="/logo.png" alt="MHG Couriers" className="h-8 w-auto" />
         <div className="flex-1">
-          <div className="eyebrow">Paperless</div>
+          <div className="eyebrow">MHG Couriers</div>
           <h1 className="text-xl font-bold tracking-tight">Documents</h1>
         </div>
         <Link to="/upload"><Button variant="accent" size="sm" className="gap-2">Upload</Button></Link>

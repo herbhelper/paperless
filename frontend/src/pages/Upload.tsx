@@ -62,8 +62,9 @@ export default function Upload() {
     <div className="min-h-screen p-4 sm:p-6 lg:p-8 max-w-2xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Link to="/"><Button variant="ghost" size="icon"><ArrowLeft className="w-4 h-4" /></Button></Link>
+        <img src="/logo.png" alt="MHG Couriers" className="h-8 w-auto" />
         <div>
-          <div className="eyebrow">Paperless</div>
+          <div className="eyebrow">MHG Couriers</div>
           <h1 className="text-xl font-bold tracking-tight">Upload Document</h1>
         </div>
       </div>

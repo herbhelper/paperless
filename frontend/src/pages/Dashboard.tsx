@@ -39,12 +39,15 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
-        <div>
-          <div className="eyebrow">Cape Intelligence</div>
-          <h1 className="text-2xl font-bold tracking-tight mt-1">
-            <span className="serif-accent">Paperless</span> Logistics
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">AI-powered document processing & delivery verification</p>
+        <div className="flex items-center gap-4">
+          <img src="/logo.png" alt="MHG Couriers" className="h-10 w-auto" />
+          <div>
+            <div className="eyebrow">MHG Couriers</div>
+            <h1 className="text-2xl font-bold tracking-tight mt-1">
+              <span className="serif-accent">Paperless</span> Logistics
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">AI-powered document processing & delivery verification</p>
+          </div>
         </div>
         <Link to="/upload">
           <Button variant="accent" className="gap-2">
