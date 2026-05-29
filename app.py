@@ -1,7 +1,9 @@
-import os, uuid, json, asyncio, logging
+import os, sys, uuid, json, asyncio, logging
 from pathlib import Path
 from datetime import datetime, timezone
 from contextlib import asynccontextmanager
+
+sys.path.insert(0, str(Path(__file__).parent))
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,17 +14,22 @@ import duckdb
 
 from pipeline import PaperlessPipeline
 
+BASE_DIR = Path(__file__).parent
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("paperless")
 
-UPLOAD_DIR = Path(__file__).parent / "uploads"
+UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 pipeline = PaperlessPipeline()
 
 
+DB_PATH = BASE_DIR / "paperless.duckdb"
+
+
 def init_db():
-    con = duckdb.connect("paperless.duckdb")
+    con = duckdb.connect(str(DB_PATH))
     con.execute("""
         CREATE TABLE IF NOT EXISTS documents (
             id VARCHAR PRIMARY KEY,
@@ -86,7 +93,7 @@ class DocumentResponse(BaseModel):
 
 
 def get_db():
-    return duckdb.connect("paperless.duckdb")
+    return duckdb.connect(str(DB_PATH))
 
 
 @app.post("/api/upload")
@@ -254,7 +261,7 @@ async def health():
     return {"status": "ok", "service": "paperless", "version": "1.0.0"}
 
 
-STATIC_DIR = Path(__file__).parent / "static"
+STATIC_DIR = BASE_DIR / "static"
 if STATIC_DIR.exists() and (STATIC_DIR / "index.html").exists():
     app.mount(
         "/assets", StaticFiles(directory=str(STATIC_DIR / "assets")), name="assets"
